@@ -1,0 +1,348 @@
+// --------------------------------------------------------------
+// 부스터 안내원 - 확장 한글판
+// 코인 교환, 장비 교환권, 장비 상자, 의상 인챈트, 부스터 미션을 제공합니다.
+// 미션 보상 코인은 현재 테스트 설정(완료 1회당 1개)을 유지합니다.
+// --------------------------------------------------------------
+
+prontera,159,189,4	script	부스터 안내원::mega	4_F_KAFRA1,{
+	mes "[부스터 안내원]";
+	mes "어서 오세요, 모험가님.";
+	mes "부스터 프로모션의 미션과 교환 서비스를 안내해 드립니다.";
+	mes "현재 보유 코인: ^0055FF" + countitem(1000254) + "개^000000";
+	mes "현재 보유 미션 교환권: ^0055FF" + countitem(1000984) + "개^000000";
+	mes "현재 보유 무기 교환권: ^0055FF" + countitem(1000253) + "개^000000";
+	next;
+	switch(select("부스터 사냥 미션:부스터 코인 교환 상점:일루시온 장비 교환:오토매틱 장비 교환:미션 교환권 상점:의상 투구 인챈트:의상 걸칠것 인챈트:이용 안내:부스터 무기 교환:레벨업 티켓 사용:대화 종료")) {
+	case 1:
+		callsub S_BoosterMissions;
+		end;
+	case 2:
+		mes "[부스터 안내원]";
+		mes "부스터 코인으로 의상과 장비 관련 보급품을 교환합니다.";
+		close2;
+		callshop "barter_booster_coin_shop";
+		end;
+	case 3:
+		mes "[부스터 안내원]";
+		mes "일루시온 장비 교환권 1장으로 지정된 일루시온 방어구를 교환합니다.";
+		close2;
+		callshop "barter_booster_illusion_exchange";
+		end;
+	case 4:
+		mes "[부스터 안내원]";
+		mes "오토매틱 장비 교환권 1장으로 지정된 오토매틱 방어구를 교환합니다.";
+		close2;
+		callshop "barter_booster_auto_exchange";
+		end;
+	case 5:
+		mes "[부스터 안내원]";
+		mes "부스터 미션 교환권으로 특별 보급품을 교환합니다.";
+		close2;
+		callshop "barter_booster_mission_shop";
+		end;
+	case 6:
+		if (BaseLevel < 100) {
+			mes "[부스터 안내원]";
+			mes "의상 인챈트는 베이스 레벨 100 이상부터 이용할 수 있습니다.";
+			close;
+		}
+		close2;
+		item_enchant(37);
+		end;
+	case 7:
+		if (BaseLevel < 100) {
+			mes "[부스터 안내원]";
+			mes "의상 인챈트는 베이스 레벨 100 이상부터 이용할 수 있습니다.";
+			close;
+		}
+		close2;
+		item_enchant(38);
+		end;
+	case 8:
+		mes "[부스터 안내원]";
+		mes "[미션]";
+		mes "레벨 1~80 사냥 의뢰를 완료하면 부스터 코인 1개를 받습니다.";
+		mes "고레벨 도전 미션은 부스터 미션 교환권과 미션별 보상을 지급합니다.";
+		mes "목표를 모두 달성한 뒤 다시 안내원을 찾아오면 보상을 받을 수 있습니다.";
+		mes "";
+		mes "[부스터 코인 교환]";
+		mes "의상 상자, 기념품 상자, 일루시온·오토매틱 장비 교환권과 업그레이드 패키지를 교환할 수 있습니다.";
+		mes "";
+		mes "[장비 교환권]";
+		mes "교환권을 먼저 준비한 뒤 각 장비 교환 메뉴에서 원하는 부위의 장비를 선택하세요.";
+		mes "";
+		mes "[의상 인챈트]";
+		mes "베이스 레벨 100 이상부터 이용할 수 있습니다.";
+		mes "인챈트 재료와 대상 장비를 준비해 주세요.";
+		close;
+	case 9:
+		callsub S_BoosterWeapons;
+		end;
+	case 10:
+		callsub S_BoosterLevelTickets;
+		end;
+	case 11:
+		close;
+	}
+	end;
+
+// --------------------------------------------------------------
+// 부스터 무기 교환
+// 각 직업 계열 메뉴에서 원하는 무기를 선택합니다.
+// 모든 무기는 부스터 웨폰 교환권(1000253) 1장으로 교환합니다.
+// 실제 장비 교환 목록은 npc/custom/barters.yml의 mega04~mega12에 정의되어 있습니다.
+// --------------------------------------------------------------
+S_BoosterWeapons:
+	mes "[부스터 안내원]";
+	mes "부스터 웨폰 교환권 1장으로 무기 1개를 교환할 수 있습니다.";
+	mes "직업 계열을 선택한 뒤 원하는 무기를 골라주세요.";
+	next;
+	switch(select("검사 계열:상인 계열:도둑 계열:마법사 계열:복사 계열:궁수 계열:권성·소울링커 계열:소환사·닌자 계열:노비스·건슬링거 계열:취소")) {
+	case 1:
+		close2;
+		callshop "mega04";
+		return;
+	case 2:
+		close2;
+		callshop "mega05";
+		return;
+	case 3:
+		close2;
+		callshop "mega06";
+		return;
+	case 4:
+		close2;
+		callshop "mega07";
+		return;
+	case 5:
+		close2;
+		callshop "mega08";
+		return;
+	case 6:
+		close2;
+		callshop "mega09";
+		return;
+	case 7:
+		close2;
+		callshop "mega10";
+		return;
+	case 8:
+		close2;
+		callshop "mega11";
+		return;
+	case 9:
+		close2;
+		callshop "mega12";
+		return;
+	}
+	return;
+
+S_BoosterMissions:
+	// 레벨 1~80 사냥 의뢰는 원래 보상인 부스터 코인 1개를 지급합니다.
+	if (checkquest(18029,HUNTING) == 2) {
+		if (!checkweight(1000254,1)) { mes "[부스터 안내원]"; mes "인벤토리 무게가 가득 찼습니다. 공간을 확보한 뒤 다시 말을 걸어주세요."; return; }
+		completequest 18029;
+		getitem 1000254,1;
+		mes "[부스터 안내원]"; mes "파브르 사냥 미션 완료! 부스터 코인 1개를 지급했습니다.";
+	}
+	if (checkquest(18031,HUNTING) == 2) {
+		if (!checkweight(1000254,1)) { mes "[부스터 안내원]"; mes "인벤토리 무게가 가득 찼습니다. 공간을 확보한 뒤 다시 말을 걸어주세요."; return; }
+		completequest 18031;
+		getitem 1000254,1;
+		mes "[부스터 안내원]"; mes "페이욘 필드 탐험 미션 완료! 부스터 코인 1개를 지급했습니다.";
+	}
+	if (checkquest(18033,HUNTING) == 2) {
+		if (!checkweight(1000254,1)) { mes "[부스터 안내원]"; mes "인벤토리 무게가 가득 찼습니다. 공간을 확보한 뒤 다시 말을 걸어주세요."; return; }
+		completequest 18033;
+		getitem 1000254,1;
+		mes "[부스터 안내원]"; mes "지하수로 탐험 미션 완료! 부스터 코인 1개를 지급했습니다.";
+	}
+	if (checkquest(18035,HUNTING) == 2) {
+		if (!checkweight(1000254,1)) { mes "[부스터 안내원]"; mes "인벤토리 무게가 가득 찼습니다. 공간을 확보한 뒤 다시 말을 걸어주세요."; return; }
+		completequest 18035;
+		getitem 1000254,1;
+		mes "[부스터 안내원]"; mes "묘르닐 폐광 탐험 미션 완료! 부스터 코인 1개를 지급했습니다.";
+	}
+	if (checkquest(18037,HUNTING) == 2) {
+		if (!checkweight(1000254,1)) { mes "[부스터 안내원]"; mes "인벤토리 무게가 가득 찼습니다. 공간을 확보한 뒤 다시 말을 걸어주세요."; return; }
+		completequest 18037;
+		getitem 1000254,1;
+		mes "[부스터 안내원]"; mes "이즈루드 해저동굴 탐험 미션 완료! 부스터 코인 1개를 지급했습니다.";
+	}
+	if (checkquest(18039,HUNTING) == 2) {
+		if (!checkweight(1000254,1)) { mes "[부스터 안내원]"; mes "인벤토리 무게가 가득 찼습니다. 공간을 확보한 뒤 다시 말을 걸어주세요."; return; }
+		completequest 18039;
+		getitem 1000254,1;
+		mes "[부스터 안내원]"; mes "페이욘 던전 탐험 미션 완료! 부스터 코인 1개를 지급했습니다.";
+	}
+	if (checkquest(18041,HUNTING) == 2) {
+		if (!checkweight(1000254,1)) { mes "[부스터 안내원]"; mes "인벤토리 무게가 가득 찼습니다. 공간을 확보한 뒤 다시 말을 걸어주세요."; return; }
+		completequest 18041;
+		getitem 1000254,1;
+		mes "[부스터 안내원]"; mes "알데바란 시계탑 탐험 미션 완료! 부스터 코인 1개를 지급했습니다.";
+	}
+
+	// 80레벨 이상 도전 미션은 부스터 코인이 아니라 부스터 미션 교환권을 지급합니다.
+	// 아래 추가 보상은 업로드된 DB에서 실제 아이템 정의가 확인된 항목만 지급합니다.
+	if (checkquest(18171,HUNTING) == 2) {
+		if (!checkweight(1000984,1)) { mes "[부스터 안내원]"; mes "인벤토리에 보상 공간이 부족합니다. 공간을 확보한 뒤 다시 말을 걸어주세요."; return; }
+		completequest 18171;
+		getitem 1000984,1;
+		mes "[부스터 안내원]"; mes "도전 미션 1 완료! 부스터 미션 교환권 1장을 지급했습니다.";
+	}
+	if (checkquest(18172,HUNTING) == 2) {
+		if (!checkweight(1000984,1,6671,50)) { mes "[부스터 안내원]"; mes "인벤토리에 보상 공간이 부족합니다. 공간을 확보한 뒤 다시 말을 걸어주세요."; return; }
+		completequest 18172;
+		getitem 1000984,1;
+		getitem 6671,50;
+		mes "[부스터 안내원]"; mes "도전 미션 2 완료! 미션 교환권 1장과 게펜 마법 대회 주화 50개를 지급했습니다.";
+	}
+	if (checkquest(18173,HUNTING) == 2) {
+		if (!checkweight(1000984,1)) { mes "[부스터 안내원]"; mes "인벤토리에 보상 공간이 부족합니다. 공간을 확보한 뒤 다시 말을 걸어주세요."; return; }
+		completequest 18173;
+		getitem 1000984,1;
+		mes "[부스터 안내원]"; mes "도전 미션 3 완료! 부스터 미션 교환권 1장을 지급했습니다.";
+	}
+	if (checkquest(18178,HUNTING) == 2) {
+		if (!checkweight(1000984,1,6607,25,6608,10)) { mes "[부스터 안내원]"; mes "인벤토리에 보상 공간이 부족합니다. 공간을 확보한 뒤 다시 말을 걸어주세요."; return; }
+		completequest 18178;
+		getitem 1000984,1;
+		getitem 6607,25;
+		getitem 6608,10;
+		mes "[부스터 안내원]"; mes "도전 미션 8 완료! 미션 교환권 1장, 시간의 결정 25개, 응고된 마력 10개를 지급했습니다.";
+	}
+	if (checkquest(18184,HUNTING) == 2) {
+		if (!checkweight(1000984,1,6607,25)) { mes "[부스터 안내원]"; mes "인벤토리에 보상 공간이 부족합니다. 공간을 확보한 뒤 다시 말을 걸어주세요."; return; }
+		completequest 18184;
+		getitem 1000984,1;
+		getitem 6607,25;
+		mes "[부스터 안내원]"; mes "도전 미션 14 완료! 미션 교환권 1장과 시간의 결정 25개를 지급했습니다.";
+	}
+	if (checkquest(18188,HUNTING) == 2) {
+		if (!checkweight(1000984,2)) { mes "[부스터 안내원]"; mes "인벤토리에 보상 공간이 부족합니다. 공간을 확보한 뒤 다시 말을 걸어주세요."; return; }
+		completequest 18188;
+		getitem 1000984,2;
+		mes "[부스터 안내원]"; mes "도전 미션 18 완료! 부스터 미션 교환권 2장을 지급했습니다.";
+	}
+
+	// 진행 중인 미션이 있으면 새 미션을 받지 못하게 합니다.
+	if (checkquest(18029) == 1 || checkquest(18031) == 1 || checkquest(18033) == 1 || checkquest(18035) == 1 || checkquest(18037) == 1 || checkquest(18039) == 1 || checkquest(18041) == 1 || checkquest(18171) == 1 || checkquest(18172) == 1 || checkquest(18173) == 1 || checkquest(18178) == 1 || checkquest(18184) == 1 || checkquest(18188) == 1) {
+		mes "[부스터 안내원]";
+		mes "이미 진행 중인 부스터 미션이 있습니다.";
+		mes "현재 미션을 완료한 뒤 다시 찾아와 주세요.";
+		return;
+	}
+
+	// 현재 레벨에 맞고 아직 받지 않은 미션만 메뉴에 표시합니다.
+	.@count = 0;
+	.@menu$ = "";
+	if (BaseLevel >= 1 && checkquest(18029) == -1) { if (.@count) { .@menu$ += ":"; } .@menu$ += "Lv.1 파브르 사냥"; .@qid[.@count] = 18029; .@count++; }
+	if (BaseLevel >= 11 && checkquest(18031) == -1) { if (.@count) { .@menu$ += ":"; } .@menu$ += "Lv.11 페이욘 필드 탐험"; .@qid[.@count] = 18031; .@count++; }
+	if (BaseLevel >= 20 && checkquest(18033) == -1) { if (.@count) { .@menu$ += ":"; } .@menu$ += "Lv.20 지하수로 탐험"; .@qid[.@count] = 18033; .@count++; }
+	if (BaseLevel >= 35 && checkquest(18035) == -1) { if (.@count) { .@menu$ += ":"; } .@menu$ += "Lv.35 묘르닐 폐광 탐험"; .@qid[.@count] = 18035; .@count++; }
+	if (BaseLevel >= 50 && checkquest(18037) == -1) { if (.@count) { .@menu$ += ":"; } .@menu$ += "Lv.50 해저동굴 탐험"; .@qid[.@count] = 18037; .@count++; }
+	if (BaseLevel >= 65 && checkquest(18039) == -1) { if (.@count) { .@menu$ += ":"; } .@menu$ += "Lv.65 페이욘 던전 탐험"; .@qid[.@count] = 18039; .@count++; }
+	if (BaseLevel >= 80 && checkquest(18041) == -1) { if (.@count) { .@menu$ += ":"; } .@menu$ += "Lv.80 시계탑 탐험"; .@qid[.@count] = 18041; .@count++; }
+	if (BaseLevel >= 80 && BaseLevel <= 150 && checkquest(18171) == -1) { if (.@count) { .@menu$ += ":"; } .@menu$ += "도전 1 - 낮에 나온 반달"; .@qid[.@count] = 18171; .@count++; }
+	if (BaseLevel >= 80 && BaseLevel <= 150 && checkquest(18172) == -1) { if (.@count) { .@menu$ += ":"; } .@menu$ += "도전 2 - 게펜 마법 대회"; .@qid[.@count] = 18172; .@count++; }
+	if (BaseLevel >= 80 && BaseLevel <= 150 && checkquest(18173) == -1) { if (.@count) { .@menu$ += ":"; } .@menu$ += "도전 3 - 사라의 기억"; .@qid[.@count] = 18173; .@count++; }
+	if (BaseLevel >= 80 && BaseLevel <= 150 && checkquest(18178) == -1) { if (.@count) { .@menu$ += ":"; } .@menu$ += "도전 8 - 옛 글래스트헤임"; .@qid[.@count] = 18178; .@count++; }
+	if (BaseLevel >= 160 && BaseLevel <= 240 && checkquest(18184) == -1) { if (.@count) { .@menu$ += ":"; } .@menu$ += "도전 14 - 옛 글래스트헤임 상급"; .@qid[.@count] = 18184; .@count++; }
+	if (BaseLevel >= 160 && BaseLevel <= 240 && checkquest(18188) == -1) { if (.@count) { .@menu$ += ":"; } .@menu$ += "도전 18 - 옛 글래스트헤임 도전"; .@qid[.@count] = 18188; .@count++; }
+
+	mes "[부스터 안내원]";
+	if (!.@count) {
+		mes "현재 레벨에서 받을 수 있는 새 미션이 없습니다.";
+		mes "이미 완료한 미션은 다시 받을 수 없습니다.";
+		return;
+	}
+	mes "도전할 미션을 선택해 주세요.";
+	next;
+	.@select = select(.@menu$ + ":취소");
+	if (.@select > .@count) return;
+	.@selected_quest = .@qid[.@select - 1];
+	setquest .@selected_quest;
+	mes "[부스터 안내원]";
+	mes "미션을 등록했습니다.";
+	mes "퀘스트 창에서 목표를 확인해 주세요.";
+	return;
+
+S_BoosterLevelTickets:
+	.@count = 0;
+	.@menu$ = "";
+	if (BaseLevel >= 80 && BaseLevel <= 89 && countitem(1000989) > 0) {
+		.@menu$ += "레벨업 티켓(80~89)";
+		.@ticket_id[.@count] = 1000989;
+		.@count++;
+	}
+	if (BaseLevel >= 90 && BaseLevel <= 98 && countitem(1000990) > 0) {
+		if (.@count) .@menu$ += ":";
+		.@menu$ += "레벨업 티켓(90~98)";
+		.@ticket_id[.@count] = 1000990;
+		.@count++;
+	}
+	if (BaseLevel >= 150 && BaseLevel <= 169 && countitem(1000991) > 0) {
+		if (.@count) .@menu$ += ":";
+		.@menu$ += "레벨업 티켓(150~169)";
+		.@ticket_id[.@count] = 1000991;
+		.@count++;
+	}
+	if (BaseLevel >= 170 && BaseLevel <= 189 && countitem(1000992) > 0) {
+		if (.@count) .@menu$ += ":";
+		.@menu$ += "레벨업 티켓(170~189)";
+		.@ticket_id[.@count] = 1000992;
+		.@count++;
+	}
+	if (BaseLevel >= 230 && BaseLevel <= 239 && countitem(1000993) > 0) {
+		if (.@count) .@menu$ += ":";
+		.@menu$ += "레벨업 티켓(230~239)";
+		.@ticket_id[.@count] = 1000993;
+		.@count++;
+	}
+	mes "[부스터 안내원]";
+	if (!.@count) {
+		mes "현재 베이스 레벨에서 사용할 수 있는 레벨업 티켓이 없거나 보유하고 있지 않습니다.";
+		return;
+	}
+	mes "사용할 레벨업 티켓을 선택해 주세요.";
+	next;
+	.@select = select(.@menu$ + ":취소");
+	if (.@select > .@count) return;
+	.@ticket = .@ticket_id[.@select - 1];
+	if (countitem(.@ticket) < 1) {
+		mes "선택한 티켓을 찾을 수 없습니다.";
+		return;
+	}
+	delitem .@ticket, 1;
+	set BaseLevel, BaseLevel + 1;
+	mes "레벨업 티켓을 사용했습니다. 베이스 레벨이 1 상승했습니다.";
+	return;
+
+}
+
+
+// --------------------------------------------------------------
+// 신규 캐릭터 시작 아이템 지급 이벤트
+// 캐릭터별 영구 변수로 지급 여부를 기록하므로 같은 캐릭터에 중복 지급하지 않습니다.
+// 신규 캐릭터가 처음 접속할 때 [비매품] 프리미엄 부스터 박스 1개를 지급합니다.
+// --------------------------------------------------------------
+-	script	부스터 시작 아이템 지급::booster_starter	-1,{
+OnPCLoginEvent:
+	// 이미 지급한 캐릭터는 다시 지급하지 않습니다.
+	if (BoosterStarterItemsGiven) end;
+
+	// 신규 캐릭터(기본 레벨 1, 직업 레벨 1)에게만 지급합니다.
+	// 설치 전에 존재하던 레벨 1 캐릭터도 처음 로그인하면 지급 대상이 될 수 있습니다.
+	if (BaseLevel != 1 || JobLevel != 1) end;
+
+	// 프리미엄 부스터 박스가 인벤토리에 들어갈 공간과 무게가 있는지 확인합니다.
+	if (!checkweight(103048, 1)) {
+		dispbottom "[부스터 안내] 시작 아이템을 지급하지 못했습니다. 인벤토리 공간과 무게를 확인한 뒤 다시 로그인해 주세요.";
+		end;
+	}
+
+	getitem 103048, 1; // [비매품] 프리미엄 부스터 박스
+	BoosterStarterItemsGiven = 1;
+	dispbottom "[부스터 안내] [비매품] 프리미엄 부스터 박스 1개를 지급했습니다.";
+	end;
+}
